@@ -1,46 +1,24 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
 
-export default function App() {
-  const boxRef = useRef(null);
-  const textRef = useRef(null);
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./Pages/Index";
+import NotFound from "./Pages/NoteFound";
 
-  useEffect(() => {
-    // Box animation
-    gsap.from(boxRef.current, {
-      y: -100,
-      opacity: 0,
-      duration: 1,
-      ease: "power3.out",
-    });
 
-    // Text animation
-    gsap.from(textRef.current, {
-      scale: 0.5,
-      opacity: 0,
-      delay: 0.8,
-      duration: 1,
-      ease: "back.out(1.7)",
-    });
-  }, []);
+const queryClient = new QueryClient();
 
-  return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-sky-500 to-indigo-700">
-      <div
-        ref={boxRef}
-        className="bg-white p-12 rounded-3xl shadow-2xl text-center"
-      >
-        <h1
-          ref={textRef}
-          className="text-4xl font-bold text-gray-800 mb-4"
-        >
-          GSAP + Tailwind 🚀
-        </h1>
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+   
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    
+  </QueryClientProvider>
+);
 
-        <p className="text-gray-600">
-          Your travel project is ready to build!
-        </p>
-      </div>
-    </div>
-  );
-}
+export default App;
